@@ -4,3 +4,15 @@ jspm_packages
 
 # Serverless directories
 .serverless
+
+# Database credentials and environment secrets
+.env
+global-bundle.pem
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
