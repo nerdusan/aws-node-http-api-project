@@ -1,41 +1,17 @@
 # Serverless ToDo Application API
 
-A comprehensive, production-ready Serverless CRUD API built with Node.js, AWS Lambda, API Gateway, and a Relational Database Service (RDS) MySQL engine[cite: 2]. This project is configured and deployed using the Serverless Framework CLI[cite: 2].
+A comprehensive, production-ready Serverless CRUD API built with Node.js, AWS Lambda, API Gateway, and a Relational Database Service (RDS) MySQL engine. This project is configured and deployed using the Serverless Framework CLI.
 
 ---
 
 ## 1. System Architecture
 
-The application implements a decoupled, event-driven architecture that abstracts computing infrastructure while preserving relational consistency[cite: 2].
-
-
-[ Client / Postman ]
-│
-▼ (HTTPS Request)
-┌───────────────┐
-│  API Gateway  │  <── Auth / Routing Layer
-└───────┬───────┘
-│
-├──────────────────┬──────────────────┬──────────────────┐
-▼                  ▼                  ▼                  ▼
-┌─────────────────┐┌─────────────────┐┌─────────────────┐┌─────────────────┐
-│   createTodo    ││    getTodos     ││     getTodo     ││   updateTodo    │ ...etc
-│ (POST /todos)   ││  (GET /todos)   ││ (GET /todos/:id)││ (PUT /todos/:id)│
-└────────┬────────┘└────────┬────────┘└────────┬────────┘└────────┬────────┘
-│                  │                  │                  │
-└──────────────────┼──────────────────┼──────────────────┘
-▼ (VPC / Inbound Port 3306)
-┌─────────────────┐
-│   AWS RDS       │  <── Relational Engine (MySQL 8.0)
-│  (Database)     │
-└─────────────────┘
-
-```
+The application implements a decoupled, event-driven architecture that abstracts computing infrastructure while preserving relational consistency.
 
 ### Component Breakdown
-* **API Gateway (REST API Engine)**: Acts as the ingress controller[cite: 2]. It exposes secure HTTPS endpoints, maps routes to target execution targets, handles URL path parameters (e.g., `{id}`), and formats payloads[cite: 2].
-* **AWS Lambda (Compute Layer)**: Ephemeral execution environments running on Node.js runtimes[cite: 2]. Functions spin up instantly on demand, execute their specific transactional query blocks, and shut down automatically to save compute costs[cite: 2].
-* **AWS RDS MySQL (Persistence Layer)**: A fully managed relational database instance providing ACID compliance[cite: 2]. It handles data isolation via schemas and relational constraints (`PRIMARY KEY`, `AUTO_INCREMENT`)[cite: 2].
+* **API Gateway (REST API Engine)**: Acts as the ingress controller. It exposes secure HTTPS endpoints, maps routes to target execution targets, handles URL path parameters (e.g., `{id}`), and formats payloads.
+* **AWS Lambda (Compute Layer)**: Ephemeral execution environments running on Node.js runtimes. Functions spin up instantly on demand, execute their specific transactional query blocks, and shut down automatically to save compute costs.
+* **AWS RDS MySQL (Persistence Layer)**: A fully managed relational database instance providing ACID compliance. It handles data isolation via schemas and relational constraints (`PRIMARY KEY`, `AUTO_INCREMENT`).
 
 ---
 
@@ -54,13 +30,13 @@ aws-node-http-api-project/
 └── serverless.yml                # Main Infrastructure-as-Code configuration template
 
 ```
-[cite: 2]
+
 
 ---
 
 ## 3. Database Schema Design
 
-Save the following code block inside `db/schema.sql`[cite: 2]:
+Save the following code block inside `db/schema.sql`:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS tododb;
